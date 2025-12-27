@@ -1,0 +1,40 @@
+import express from "express"
+import fs from "fs"
+const app=express()
+app.use(express.json())
+function readfile(){
+    return JSON.parse(fs.readFileSync("./data.json","utf-8"))
+}
+function writefile(data){
+   fs.writeFileSync("./data.json", JSON.stringify(data,null,2))
+}
+app.post("/users",(req,res)=>{
+const filedata=readfile();
+const {name,age,email}=req.body
+const findemail=filedata.find((elem)=>{
+   return elem.email===email
+
+})
+if(findemail){
+        return res.json({"message":"Email already exists"})
+
+}
+const newUser={
+    id:filedata.length?filedata[filedata.length-1].id+1:1,
+    name,
+    age:age,
+    email:email
+}
+filedata.push(newUser);
+writefile(filedata);
+    return  res.json({
+    message: "User added successfully",
+    user: newUser
+  });
+
+    
+})
+app.listen(3000,()=>{
+    console.log("start")
+})
+app.patch("./users/:id",)

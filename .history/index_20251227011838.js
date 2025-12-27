@@ -1,0 +1,14 @@
+import express from "express"
+import fs from "fs"
+const app=express()
+app.use(express.json())
+function readfile(){
+    return JSON.parse(fs.readFileSync("./data.json","utf-8"))
+}
+function writefile(data){
+   fs.writeFileSync("./data.json", JSON.stringify(data,null,2))
+}
+app.post("/users",(req,res)=>{
+const filedata=readfile();
+    res.json(filedata)=ط0000
+})

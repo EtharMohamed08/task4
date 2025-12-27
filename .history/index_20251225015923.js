@@ -1,0 +1,5 @@
+import express from "express"
+import fs from "fs"
+const app=express()
+app.use(express.json())
+const data=fs.readFileSync("./data.txt","ut")
